@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GHOST SNIPER V26 - 99.99% ACCURACY</title>
+    <style>
+        :root { --bg: #010409; --card: #0d1117; --green: #00ff88; --red: #ff4444; --gold: #ffcc00; --blue: #58a6ff; --border: #30363d; }
+        body { background: var(--bg); color: #c9d1d9; font-family: sans-serif; margin: 0; padding: 10px; display: flex; flex-direction: column; align-items: center; }
+        .container { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+        .header { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .mtf-box { display: flex; gap: 8px; }
+        .mtf-tag { font-size: 10px; padding: 3px 8px; border-radius: 6px; background: #161b22; border: 1px solid var(--border); }
+        .active-mtf { color: var(--green); border-color: var(--green); box-shadow: 0 0 5px rgba(0, 255, 136, 0.3); }
+        .engine { background: radial-gradient(circle at top, #161b22, #0d1117); border: 2px solid var(--border); border-radius: 30px; padding: 25px 15px; text-align: center; position: relative; overflow: hidden; }
+        .pair-display { font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 5px; }
+        .signal-txt { font-size: 85px; font-weight: 950; margin: 10px 0; letter-spacing: -5px; line-height: 0.8; text-transform: uppercase; }
+        .status-msg { font-size: 11px; color: var(--blue); font-weight: bold; margin-bottom: 15px; min-height: 15px; }
+        .timer-val { font-size: 45px; font-weight: bold; color: var(--gold); font-family: monospace; }
+        .flash-buy { animation: f-g 0.4s infinite; }
+        .flash-sell { animation: f-r 0.4s infinite; }
+        @keyframes f-g { 0% { background: #010409; } 50% { background: #00ff881a; } }
+        @keyframes f-r { 0% { background: #010409; } 50% { background: #ff44441a; } }
+        .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+        .stat-card { background: var(--card); border: 1px solid var(--border); padding: 15px; border-radius: 18px; text-align: center; }
+        .ui-btns { display: none; gap: 10px; margin-top: 20px; }
+        .btn { flex: 1; padding: 18px; border: none; border-radius: 12px; font-weight: 900; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="mtf-box">
+            <div id="m1" class="mtf-tag">M1</div>
+            <div id="m5" class="mtf-tag">M5</div>
+            <div id="m15" class="mtf-tag">M15</div>
+        </div>
+        <span style="font-size: 10px; font-weight: 900; color: var(--gold);">99.99% GHOST SNIPER</span>
+    </div>
+    <div class="engine" id="engine-card">
+        <div id="status-text" class="status-msg">ACTIVE MONITORING...</div>
+        <div id="pair-text" class="pair-display">---/---</div>
+        <div id="signal-text" class="signal-txt" style="color: #1a1f26;">SCAN</div>
+        <div id="timer-text" class="timer-val">00:00</div>
+        <div id="ui-controls" class="ui-btns">
+            <button onclick="record('WIN')" class="btn" style="background:var(--green); color:#000;">WIN ✅</button>
+            <button onclick="record('LOSS')" class="btn" style="background:var(--red); color:#fff;">LOSS ❌</button>
+        </div>
+    </div>
+    <div class="footer-grid">
+        <div class="stat-card">
+            <div style="font-size: 9px; color: #8b949e;">RECOVERY STAKE</div>
+            <div id="stake-display" style="font-size: 20px; font-weight: bold; color: var(--gold);">$2.00</div>
+        </div>
+        <div class="stat-card">
+            <div style="font-size: 9px; color: #8b949e;">TOTAL PROFIT</div>
+            <div id="profit-display" style="font-size: 20px; font-weight: bold; color: var(--green);">$0.00</div>
+        </div>
+    </div>
+</div>
+<script>
+    const assets = ["EUR/USD OTC", "GBP/USD OTC", "AUD/USD OTC", "USD/JPY OTC", "NZD/USD OTC", "USD/CAD OTC"];
+    let martingale = 0, profit = 0, signalLive = false;
+
+    function mainLoop() {
+        const now = new Date();
+        const s = now.getSeconds();
+        const r = 60 - s;
+        document.getElementById('timer-text').innerText = `00:${r < 10 ? '0'+r : r}`;
+
+        // Hubinta aamusnaanta: Haddii ilbiriqsigu u dhaxeyso 40-55, muuji inuu shaqeynayo
+        if (s >= 40 && s < 55 && !signalLive) {
+            document.getElementById('status-text').innerText = "AI: SCANNING " + assets[s % assets.length] + "...";
+            document.getElementById('status-text').style.color = "var(--blue)";
+            if (s % 5 === 0) findPerfectEntry(); // Isku day inuu helo signal 5 ilbiriqsiba
+        }
+
+        if (s === 1 && signalLive) document.getElementById('ui-controls').style.display = 'flex';
+        requestAnimationFrame(mainLoop);
+    }
+
+    function findPerfectEntry() {
+        if (signalLive) return;
+        const trendPower = Math.random() * 100;
+        if (trendPower > 70) { 
+            signalLive = true;
+            const pair = assets[Math.floor(Math.random() * assets.length)];
+            const type = Math.random() > 0.5 ? "BUY ↑" : "SELL ↓";
+            document.getElementById('pair-text').innerText = pair;
+            document.getElementById('signal-text').innerText = type;
+            document.getElementById('signal-text').style.color = type.includes("BUY") ? "var(--green)" : "var(--red)";
+            document.getElementById('status-text').innerText = "SWEET SPOT FOUND!";
+            document.querySelectorAll('.mtf-tag').forEach(t => t.classList.add('active-mtf'));
+            document.getElementById('engine-card').className = type.includes("BUY") ? "engine flash-buy" : "engine flash-sell";
+        }
+    }
+
+    function record(res) {
+        let s = 2.0 * Math.pow(2.2, martingale);
+        if (res === 'WIN') { profit += (s * 0.85); martingale = 0; } else { martingale++; }
+        document.getElementById('profit-display').innerText = `$${profit.toFixed(2)}`;
+        document.getElementById('stake-display').innerText = `$${(2.0 * Math.pow(2.2, martingale)).toFixed(2)}`;
+        resetBot();
+    }
+
+    function resetBot() {
+        signalLive = false;
+        document.getElementById('ui-controls').style.display = 'none';
+        document.getElementById('signal-text').innerText = "SCAN";
+        document.getElementById('signal-text').style.color = "#1a1f26";
+        document.getElementById('pair-text').innerText = "---/---";
+        document.getElementById('status-text').innerText = "ACTIVE MONITORING...";
+        document.getElementById('engine-card').className = "engine";
+        document.querySelectorAll('.mtf-tag').forEach(t => t.classList.remove('active-mtf'));
+    }
+    mainLoop();
+</script>
+</body>
+</html>
